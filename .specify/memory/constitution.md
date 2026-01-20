@@ -1,50 +1,104 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+==========================================================================
+SYNC IMPACT REPORT
+==========================================================================
+Version change: N/A → 1.0.0 (initial ratification)
+Modified principles: None (initial version)
+Added sections:
+  - Core Principles (I-IV)
+  - Technology Stack
+  - Development Workflow
+  - Governance
+Removed sections: None
+Templates requiring updates:
+  - .specify/templates/plan-template.md ✅ compatible (Constitution Check aligned)
+  - .specify/templates/spec-template.md ✅ compatible (requirements structure aligned)
+  - .specify/templates/tasks-template.md ✅ compatible (testing focus aligned)
+Follow-up TODOs: None
+==========================================================================
+-->
+
+# QuantumToy Constitution
+
+A demo/tutorial project for solving a quantum computing problem, focused on clarity, learning, and component-level functional testing.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Modular Components
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+- Every quantum concept (gates, circuits, simulators) MUST be implemented as a self-contained module.
+- Modules MUST have clear, single responsibilities (e.g., `gates/`, `circuits/`, `simulator/`).
+- Dependencies between modules MUST be explicit and minimal.
+- **Rationale**: Modular design enables learners to understand each quantum concept in isolation before combining them.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Educational Clarity
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+- Code MUST prioritize readability over performance optimization.
+- Every module MUST include docstrings explaining the quantum concept it implements.
+- Variable and function names MUST use standard quantum computing terminology (qubit, gate, amplitude, measurement).
+- Complex quantum operations MUST include inline comments explaining the mathematics.
+- **Rationale**: This is a learning-focused project; clarity enables understanding of quantum principles.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Component Functional Testing
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+- Each module MUST have corresponding unit tests verifying its functional correctness.
+- Tests MUST validate quantum operations produce expected state transformations.
+- Test cases MUST include:
+  - Known quantum states (|0⟩, |1⟩, superposition states)
+  - Gate operations (Hadamard, Pauli-X/Y/Z, CNOT)
+  - Measurement probability distributions
+- Integration tests are NOT required for this demo project.
+- **Rationale**: Testing validates quantum logic correctness without the overhead of full integration testing.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Simplicity First
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+- Start with the minimal viable implementation; extend only when needed.
+- YAGNI (You Aren't Gonna Need It): Do not implement features beyond the demo scope.
+- Avoid external dependencies where Python standard library suffices (exception: NumPy for numerical operations).
+- **Rationale**: A toy example must remain approachable; complexity defeats the tutorial purpose.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Security & Credential Protection (NON-NEGOTIABLE)
+
+- API keys and tokens MUST NEVER be hardcoded in source files.
+- Credentials MUST be loaded from environment variables or secure credential stores.
+- All files containing potential secrets MUST be listed in `.gitignore`.
+- Code reviews MUST verify no credentials are committed.
+- Error messages MUST NOT expose sensitive information (tokens, keys, internal paths).
+- **Forbidden patterns**:
+  - `token="abc123"` or `api_key="..."` in any `.py` file
+  - Credentials in config files tracked by git
+  - Logging or printing token values
+- **Required patterns**:
+  - `os.environ.get("IBM_QUANTUM_TOKEN")` for credential access
+  - `QiskitRuntimeService.save_account()` for persistent storage (writes to `~/.qiskit/`)
+- **Rationale**: Leaked API keys can be exploited; security habits must be established from the start.
+
+## Technology Stack
+
+- **Language**: Python 3.10+
+- **Quantum Framework**: Qiskit (IBM's open-source SDK for quantum computing)
+- **Numerical Library**: NumPy (for matrix/vector operations)
+- **Testing Framework**: pytest
+- **Package Manager**: uv (fast Python package manager)
+- **Documentation**: Docstrings (Google style) + README.md
+- **Rationale**: Qiskit provides free access to real IBM Quantum hardware, which is essential for demonstrating that quantum computing is real and accessible.
+
+## Development Workflow
+
+1. **Concept First**: Define the quantum concept to implement (e.g., "Hadamard gate").
+2. **Test Skeleton**: Write test cases for expected behavior before implementation.
+3. **Implement**: Build the component to pass tests.
+4. **Document**: Add docstrings and update README with usage examples.
+5. **Verify**: Run `pytest` to confirm all component tests pass.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- This constitution defines the non-negotiable rules for the QuantumToy project.
+- All code contributions MUST comply with the principles above.
+- Amendments to this constitution require:
+  1. Documented rationale for the change.
+  2. Version increment following semantic versioning (MAJOR.MINOR.PATCH).
+  3. Update to the "Last Amended" date.
+- For runtime development guidance, refer to project README.md.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-20 | **Last Amended**: 2026-01-20

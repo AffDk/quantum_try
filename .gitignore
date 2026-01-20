@@ -1,0 +1,143 @@
+# ============================================
+# SECURITY: Credential & Secret Protection
+# ============================================
+
+# Environment files (may contain API tokens)
+.env
+.env.local
+.env.*.local
+*.env
+
+# Qiskit credential storage
+.qiskit/
+qiskit-ibm.json
+
+# Any file with "secret" in the name
+*secret*
+*SECRET*
+*.secret
+*.secrets
+
+# Any file with "token" in the name (except documentation)
+*token*.txt
+*token*.json
+*.token
+
+# Any file with "credential" or "key" in the name
+*credential*
+*apikey*
+*api_key*
+*.key
+
+# ============================================
+# Python
+# ============================================
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+.python-version
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Distribution / packaging
+build/
+dist/
+eggs/
+*.egg-info/
+*.egg
+.eggs/
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Ruff
+.ruff_cache/
+
+# ============================================
+# IDE & Editor
+# ============================================
+
+# VS Code
+.vscode/settings.json
+.vscode/launch.json
+.vscode/*.local
+
+# PyCharm
+.idea/
+*.iml
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+
+# ============================================
+# OS Generated
+# ============================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+.directory
+
+# ============================================
+# Project Specific
+# ============================================
+
+# Output files from quantum circuit runs
+*.png
+!docs/*.png
+output/
+results/
+
+# Temporary files
+*.tmp
+*.temp
+*.log
