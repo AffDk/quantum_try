@@ -167,9 +167,14 @@ def run_on_hardware(circuit: QuantumCircuit, shots: int = 1024) -> Optional[dict
     print("=" * 60)
     
     try:
-        # Get a real backend
+        from qiskit_ibm_runtime import QiskitRuntimeService, SamplerV2
+        from qiskit.transpiler.preset_passmanagers import generate_preset_pass_manager
+        from quantum_demo.utils.credentials import get_quantum_service
+        
+        # Get service and backend
         print("\nSelecting least busy backend...")
-        backend = get_backend(use_simulator=False, min_qubits=2)
+        service = get_quantum_service()
+        backend = service.least_busy(operational=True, simulator=False)
         print(f"  Selected: {backend.name}")
         print(f"  Qubits: {backend.num_qubits}")
         
@@ -181,11 +186,21 @@ def run_on_hardware(circuit: QuantumCircuit, shots: int = 1024) -> Optional[dict
             print(f"\n  ⚠️ Warning: Long queue ({status.pending_jobs} jobs)")
             print("  Your job may take a while to complete.")
         
+        # Transpile circuit for hardware
+        print(f"\nTranspiling circuit for {backend.name}...")
+        pm = generate_preset_pass_manager(backend=backend, optimization_level=1)
+        transpiled = pm.run(circuit)
+        
         # Run the circuit
-        print(f"\nSubmitting job ({shots} shots)...")
+        print(f"Submitting job ({shots} shots)...")
         print("  This may take several minutes...")
         
-        counts = run_circuit(circuit, backend=backend, shots=shots)
+        sampler = SamplerV2(backend)
+        job = sampler.run([transpiled], shots=shots)
+        print(f"  Job ID: {job.job_id()}")
+        
+        result = job.result()
+        counts = result[0].data.c.get_counts()
         
         print("\n✓ Job completed!")
         print("\nHardware Results:")
